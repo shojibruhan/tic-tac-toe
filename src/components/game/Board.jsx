@@ -7,19 +7,20 @@ const Board = () => {
   const [xIsNext, setXIsNext] = useState(true);
   const [currentMove, setCurrentMove] = useState(0);
 
-  const currentSquares = history[history.length - 1];
+  const currentSquares = history[currentMove];
 
   const handlePlay = (nextSqure) => {
     setXIsNext(!xIsNext);
-    const nextHistory = [];
-    setHistory([...history, nextSqure]);
-    // setCurrentMove(nextHistory.length -1)
+    const nextHistory = [...history.slice(0, currentMove + 1), nextSqure];
+    // console.log("nextHistory: ", nextHistory);
+    setHistory(nextHistory);
+    setCurrentMove(nextHistory.length - 1);
   };
 
   const jumpTo = (move) => {
     setCurrentMove(move);
-    console.log(move % 2 === 0);
-    console.log(move, xIsNext, currentSquares[move]);
+    // console.log(move % 2 === 0);
+    // console.log(move, xIsNext, currentSquares[move]);
     setXIsNext(move % 2 === 0);
   };
 

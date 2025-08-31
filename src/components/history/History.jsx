@@ -2,6 +2,7 @@ import React from "react";
 
 const History = ({ history, jumpTo }) => {
   const moves = history.map((square, move) => {
+    // console.log(square);
     let description;
     if (move > 0) {
       description = `Go to the move 👉 ${move}`;
