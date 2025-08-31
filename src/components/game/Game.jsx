@@ -1,10 +1,8 @@
-import React, { useState } from "react";
+import React from "react";
 import calculateWinner from "../winnerLogic/winnerLogic";
 import Square from "./Square";
 
-const Game = () => {
-  const [squares, setSqueres] = useState(Array(9).fill(null));
-  const [xIsNext, setXIsNext] = useState(true);
+const Game = ({ xIsNext, onPlay, squares }) => {
   const winner = calculateWinner(squares);
   let status;
 
@@ -21,8 +19,7 @@ const Game = () => {
     let value = xIsNext ? "X" : "0";
     const nextSqure = squares.slice();
     nextSqure[i] = value;
-    setSqueres(nextSqure);
-    setXIsNext(!xIsNext);
+    onPlay(nextSqure);
   };
   return (
     <>
@@ -41,12 +38,6 @@ const Game = () => {
         <Square onSmash={() => handleClick(7)} value={squares[7]} />
         <Square onSmash={() => handleClick(8)} value={squares[8]} />
       </div>
-      <button
-        onClick={() => setSqueres(Array(9).fill(null))}
-        className="bg-indigo-400 px-3 py-1 rounded-md mt-5 text-white font-semibold shadow"
-      >
-        Reset
-      </button>
     </>
   );
 };
