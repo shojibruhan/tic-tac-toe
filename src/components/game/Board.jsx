@@ -25,7 +25,7 @@ const Board = () => {
   };
 
   return (
-    <div>
+    <div className="mb-10">
       <h1 className="text-7xl bg-amber-100 text-center text-cyan-400 font-semibold">
         Tec Tac Toe
       </h1>
