@@ -37,7 +37,11 @@ const Board = () => {
             onPlay={handlePlay}
           />
           <button
-            onClick={() => setHistory([Array(9).fill(null)])}
+            onClick={() => {
+              const resetHistory = history.slice().fill(null);
+              console.log([resetHistory]);
+              setHistory([null]);
+            }}
             className="bg-indigo-400 px-3 py-1 rounded-md mt-5 text-white font-semibold shadow"
           >
             Reset

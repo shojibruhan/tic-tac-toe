@@ -1,14 +1,13 @@
 import React from "react";
-import Board from "./components/game/Board";
-import Board2 from "./part_2/game2/Board2";
+// import Board from "./components/game/Board";
+import Game from "./part_2/game2/Game";
 
 const App = () => {
   return (
     <div>
-      <Board2 />
-      <hr />
+      <Game />
       <br />
-      <Board />
+      {/* <Board /> */}
     </div>
   );
 };
